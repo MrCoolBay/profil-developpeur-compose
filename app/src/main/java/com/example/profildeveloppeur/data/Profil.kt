@@ -28,44 +28,62 @@ data class Profil(
 
 val profilFabien = Profil(
     nom = "Fabien Lubin",
-    role = "Développeur full-stack en alternance",
-    description = "En alternance chez France Cyber Défense, je conçois des applications " +
-        "web et mobiles performantes et sécurisées, de la maquette à la mise en production.",
+    role = "Développeur full-stack",
+    description = "Spécialisé Vue.js / Nuxt et FastAPI, et en mobile React Native, je conçois " +
+        "des applications web et natives performantes et sécurisées, de la maquette à la " +
+        "mise en production. En alternance en cyberdéfense, disponible en freelance.",
     competences = listOf(
-        "Kotlin",
-        "Jetpack Compose",
         "Vue.js / Nuxt",
-        "FastAPI",
-        "React Native",
         "TypeScript",
+        "React Native",
+        "FastAPI",
+        "Python",
+        "Node.js",
+        "Tailwind CSS",
         "Docker",
-        "Git"
+        "CI/CD",
+        "Kotlin"
     ),
     projets = listOf(
         Projet(
-            titre = "Applications web internes",
-            contexte = "Alternance · France Cyber Défense",
-            description = "Conception et développement d'applications web sécurisées, " +
-                "du front-end à l'API, jusqu'à la mise en production.",
-            technologies = listOf("Vue.js / Nuxt", "FastAPI", "Docker")
+            titre = "France CyberDefense",
+            contexte = "Alternance · déc. 2025 – aujourd'hui",
+            description = "Outils internes pour les équipes de supervision, interfaces de " +
+                "restitution et API pour exploiter les données de sécurité, génération de rapports.",
+            technologies = listOf("Docker", "CI/CD")
         ),
         Projet(
-            titre = "Portfolio fabienlubin.fr",
-            contexte = "Projet personnel",
-            description = "Site personnel qui présente mon parcours et mes réalisations.",
-            technologies = listOf("Nuxt", "TypeScript")
+            titre = "Agreego",
+            contexte = "Alternance · fév. – déc. 2025",
+            description = "Fonctionnalités front-end et back-end pour des solutions internes, " +
+                "API en Next.js et intégration de Google Maps.",
+            technologies = listOf("Next.js", "Google Maps API")
         ),
         Projet(
-            titre = "Profil développeur Compose",
-            contexte = "Projet de cours · Android",
-            description = "Cette application : une fiche profil construite avec des " +
-                "composables réutilisables et Material Design 3.",
-            technologies = listOf("Kotlin", "Jetpack Compose", "Material 3")
+            titre = "HK-Tech",
+            contexte = "Stage · juin – août 2024",
+            description = "Interfaces web en Vue.js / Nuxt et modules FastAPI pour automatiser " +
+                "des traitements de données, de la conception à la production.",
+            technologies = listOf("Vue.js", "Nuxt", "Python", "FastAPI", "Docker")
+        ),
+        Projet(
+            titre = "L'Univers — Sedan",
+            contexte = "Client · site vitrine",
+            description = "Site du bar L'Univers : contrôle d'âge, carte des boissons, galerie " +
+                "et page de localisation avec horaires.",
+            technologies = listOf("Nuxt", "Vue 3", "Vercel")
+        ),
+        Projet(
+            titre = "fabienlubin.fr",
+            contexte = "Projet personnel · code ouvert",
+            description = "Mon portfolio, avec un formulaire de contact durci (validation " +
+                "stricte, limitation de débit) et des tests de sécurité rejouables.",
+            technologies = listOf("Nuxt 4", "Tailwind 4", "Nitro", "Zod")
         )
     ),
-    email = "mrcoolbayshare@gmail.com",
-    localisation = "France",
-    disponibilite = "Disponible pour des missions",
+    email = "bonjour@fabienlubin.fr",
+    localisation = "Reims (Grand Est) · missions à distance",
+    disponibilite = "Disponible pour des missions freelance",
     disponible = true
 )
 
