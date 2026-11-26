@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Silhouette neutre utilisée comme avatar. La couleur est remplacée par le thème (ColorFilter). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M48,50a19,19 0,1 0,0 -38a19,19 0,1 0,0 38z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M10,96c0,-23 17,-38 38,-38s38,15 38,38z" />
+</vector>
