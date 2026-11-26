@@ -6,7 +6,7 @@ Deuxième version de mon application Android « Profil développeur », réalis�
 L'écran présente mon profil (Fabien Lubin, développeur full-stack en alternance) : un avatar avec un badge de disponibilité, le nom, le rôle, une courte description, la liste de mes compétences, mes projets et expériences, et une zone de contact.
 Deux actions sont proposées : « Contacter » et « Portfolio ». Leurs clics remontent par des callbacks jusqu'à `MainActivity`, qui ne fait rien pour l'instant (fonctions vides commentées).
 
-Les données sont locales : elles sont écrites en Kotlin dans `data/Profil.kt`. Il n'y a ni API, ni base de données, ni ViewModel.
+Les données sont locales : elles sont écrites en Kotlin dans `data/Profil.kt` et reprennent les informations de mon portfolio [fabienlubin.fr](https://fabienlubin.fr). Il n'y a ni API, ni base de données, ni ViewModel.
 
 ## Organisation du code
 
@@ -72,12 +72,6 @@ Chaque élément de liste est affiché par un composable réutilisable (`Project
 - `ProfilClairPreview` : écran complet, thème clair, mon profil.
 - `ProfilSombrePreview` : écran complet, thème sombre (`uiMode = UI_MODE_NIGHT_YES`), profil fictif de Camille (non disponible, donc sans badge).
 - Previews de composants : `EnTeteProfilPreview`, `ListeCompetencesPreview`, `ProjectCardPreview`, `CarteContactPreview`.
-
-## Captures d'écran
-
-| Thème clair | Thème sombre |
-|---|---|
-| <img src="docs/capture-clair.png" alt="Profil développeur en thème clair" width="300"> | <img src="docs/capture-sombre.png" alt="Profil développeur en thème sombre" width="300"> |
 
 ## Quelles notions du chapitre Compose UI avez-vous réutilisées dans cette application ?
 
