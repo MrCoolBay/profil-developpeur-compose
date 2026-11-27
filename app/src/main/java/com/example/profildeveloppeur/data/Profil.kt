@@ -2,8 +2,10 @@ package com.example.profildeveloppeur.data
 
 /**
  * Un projet ou une expérience affiché dans une ProjectCard.
+ * L'id permet de distinguer deux projets (clé de liste, favoris).
  */
 data class Projet(
+    val id: Int,
     val titre: String,
     val contexte: String,
     val description: String,
@@ -46,6 +48,7 @@ val profilFabien = Profil(
     ),
     projets = listOf(
         Projet(
+            id = 1,
             titre = "France CyberDefense",
             contexte = "Alternance · déc. 2025 – aujourd'hui",
             description = "Outils internes pour les équipes de supervision, interfaces de " +
@@ -53,6 +56,7 @@ val profilFabien = Profil(
             technologies = listOf("Docker", "CI/CD")
         ),
         Projet(
+            id = 2,
             titre = "Agreego",
             contexte = "Alternance · fév. – déc. 2025",
             description = "Fonctionnalités front-end et back-end pour des solutions internes, " +
@@ -60,6 +64,7 @@ val profilFabien = Profil(
             technologies = listOf("Next.js", "Google Maps API")
         ),
         Projet(
+            id = 3,
             titre = "HK-Tech",
             contexte = "Stage · juin – août 2024",
             description = "Interfaces web en Vue.js / Nuxt et modules FastAPI pour automatiser " +
@@ -67,6 +72,7 @@ val profilFabien = Profil(
             technologies = listOf("Vue.js", "Nuxt", "Python", "FastAPI", "Docker")
         ),
         Projet(
+            id = 4,
             titre = "L'Univers — Sedan",
             contexte = "Client · site vitrine",
             description = "Site du bar L'Univers : contrôle d'âge, carte des boissons, galerie " +
@@ -74,6 +80,7 @@ val profilFabien = Profil(
             technologies = listOf("Nuxt", "Vue 3", "Vercel")
         ),
         Projet(
+            id = 5,
             titre = "fabienlubin.fr",
             contexte = "Projet personnel · code ouvert",
             description = "Mon portfolio, avec un formulaire de contact durci (validation " +
@@ -97,12 +104,14 @@ val profilCamille = Profil(
     competences = listOf("Kotlin", "Jetpack Compose", "Material 3", "Git", "Figma"),
     projets = listOf(
         Projet(
+            id = 1,
             titre = "Appli de recettes",
             contexte = "Projet d'école · 2025",
             description = "Liste de recettes avec fiches détaillées et mode sombre.",
             technologies = listOf("Kotlin", "Compose")
         ),
         Projet(
+            id = 2,
             titre = "Stage développement mobile",
             contexte = "Stage · 2 mois",
             description = "Refonte de plusieurs écrans d'une application existante en Compose.",

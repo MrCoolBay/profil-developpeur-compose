@@ -84,7 +84,7 @@ fun EcranProfil(
             )
         }
 
-        items(profil.projets, key = { projet -> projet.titre }) { projet ->
+        items(profil.projets, key = { projet -> projet.id }) { projet ->
             ProjectCard(
                 projet = projet,
                 modifier = Modifier.padding(horizontal = margeHorizontale)
