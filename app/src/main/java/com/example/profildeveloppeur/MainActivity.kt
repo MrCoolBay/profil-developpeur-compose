@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.profildeveloppeur.data.profilFabien
+import com.example.profildeveloppeur.ui.profil.ProfilContainer
 import com.example.profildeveloppeur.ui.theme.ProfilDeveloppeurTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,8 +19,7 @@ class MainActivity : ComponentActivity() {
             // Le thème suit automatiquement le mode clair / sombre du téléphone
             ProfilDeveloppeurTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    EcranProfil(
-                        profil = profilFabien,
+                    ProfilContainer(
                         onContacterClick = {
                             // Plus tard : ouvrir l'application e-mail
                         },
