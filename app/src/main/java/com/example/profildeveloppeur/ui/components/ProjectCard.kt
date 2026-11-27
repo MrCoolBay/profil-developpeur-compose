@@ -1,5 +1,6 @@
 package com.example.profildeveloppeur.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,9 +12,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,11 +32,16 @@ import com.example.profildeveloppeur.ui.theme.ProfilDeveloppeurTheme
 
 /**
  * Carte réutilisable pour un projet ou une expérience.
- * Elle ne connaît que l'objet Projet qu'on lui donne.
+ *
+ * Elle est stateless : elle ne sait pas comment les favoris sont stockés.
+ * Elle reçoit estFavori pour l'affichage et prévient le parent avec
+ * onFavoriClick quand on touche le cœur.
  */
 @Composable
 fun ProjectCard(
     projet: Projet,
+    estFavori: Boolean,
+    onFavoriClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -41,7 +50,9 @@ fun ProjectCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        // Bordure colorée : le favori se voit même sans regarder l'icône
+        border = if (estFavori) BorderStroke(2.dp, MaterialTheme.colorScheme.tertiary) else null
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -72,6 +83,25 @@ fun ProjectCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+
+                IconToggleButton(
+                    checked = estFavori,
+                    onCheckedChange = { onFavoriClick() }
+                ) {
+                    Icon(
+                        imageVector = if (estFavori) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                        contentDescription = if (estFavori) {
+                            "Retirer ${projet.titre} des favoris"
+                        } else {
+                            "Ajouter ${projet.titre} aux favoris"
+                        },
+                        tint = if (estFavori) {
+                            MaterialTheme.colorScheme.tertiary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -92,12 +122,27 @@ fun ProjectCard(
     }
 }
 
-@Preview(name = "Carte projet", showBackground = true)
+@Preview(name = "Carte projet - favori", showBackground = true)
+@Composable
+private fun ProjectCardFavoriPreview() {
+    ProfilDeveloppeurTheme {
+        ProjectCard(
+            projet = profilFabien.projets.first(),
+            estFavori = true,
+            onFavoriClick = {},
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Preview(name = "Carte projet - non favori", showBackground = true)
 @Composable
 private fun ProjectCardPreview() {
     ProfilDeveloppeurTheme {
         ProjectCard(
-            projet = profilFabien.projets.first(),
+            projet = profilFabien.projets.last(),
+            estFavori = false,
+            onFavoriClick = {},
             modifier = Modifier.padding(16.dp)
         )
     }

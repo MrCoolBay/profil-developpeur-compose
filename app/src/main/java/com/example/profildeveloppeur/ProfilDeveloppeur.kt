@@ -87,6 +87,8 @@ fun EcranProfil(
         items(profil.projets, key = { projet -> projet.id }) { projet ->
             ProjectCard(
                 projet = projet,
+                estFavori = false, // TODO brancher sur le ViewModel
+                onFavoriClick = {},
                 modifier = Modifier.padding(horizontal = margeHorizontale)
             )
         }
